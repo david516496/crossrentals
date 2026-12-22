@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cross Rentals</title>
-<meta name="claude:search" content="Rental website for a black 2027 Ram TRX pickup in Southern California. Visitors see photos, daily rates, mileage, deposit and insurance terms, price a trip by date, and prepare a booking request to send by text or email. Dark automotive look with large truck photos and red accents. Also: truck rental, car rental booking page.">
+<meta name="claude:search" content="Rental website for a black 2027 Ram TRX pickup in Southern California. Visitors see photos, daily rates, mileage, deposit, insurance and late, cleaning and fuel fee terms, price a trip by date, and prepare a booking request to send by text or email. Dark automotive look with large truck photos and red accents. Also: truck rental, car rental booking page.">
 <meta name="description" content="Rent a 777 hp 2027 Ram TRX in Southern California. From $599 a day with 100 miles a day included.">
 <link rel="canonical" href="https://crossrentals.co/">
 <meta property="og:title" content="Rent a 2027 Ram TRX | Cross Rentals">
@@ -41,7 +41,7 @@ h1{font-size:clamp(42px,6.4vw,76px)}.hero p{font-size:19px;max-width:32em}
 @media(max-width:700px){nav .l{display:none}.hero{height:780px}.hero img{object-position:50% 100%}}
 </style>
 <nav><div class="w"><a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="14" y="2" width="4" height="28" rx="2" fill="#d9232b" transform="rotate(45 16 16)"/><rect x="14" y="2" width="4" height="28" rx="2" fill="#f4f4f5" transform="rotate(-45 16 16)"/></svg>Cross Rentals</a>
-<a class="l" href="#truck">The truck</a><a class="l" href="#rates">Rates</a><a class="l" href="#how">How it works</a><a class="btn" href="#book">Request dates</a></div></nav>
+<a class="l" href="#truck">The truck</a><a class="l" href="#rates">Rates</a><a class="l" href="#how">How it works</a><a class="l" href="#fees">Fees</a><a class="btn" href="#book">Request dates</a></div></nav>
 <header class="hero" id="top"><picture><source media="(max-width:700px)" srcset="left.jpg"><img src="right.jpg" alt="Black 2027 Ram TRX with red grille badge and red tow hooks, parked outside"></picture>
 <div class="w"><h1>Rent a 2027 Ram TRX</h1><p>777 supercharged horsepower for your weekend, birthday or shoot. From $599 a day in Southern California, with 100 miles a day included.</p>
 <div class="acts"><a class="btn" href="#book">Price my dates</a><a class="btn ghost" href="tel:+14422471212">(442) 247-1212</a></div></div></header>
@@ -86,6 +86,17 @@ h1{font-size:clamp(42px,6.4vw,76px)}.hero p{font-size:19px;max-width:32em}
 <section class="sec" id="insurance"><div class="w ins"><h2>Third-party insurance for under $50 a day</h2><div><p>Every rental needs coverage that applies to this truck. Use your own policy if it does, or ask us about optional coverage from a separate insurance company, quoted at under $50 a day.</p><p>You don't have to buy it to rent the truck. The insurance company confirms your final price, terms and eligibility, and handles claims. Coverage must be confirmed before pickup.</p></div></div></section>
 
 <style>
+#fees{padding-top:0}#fees .lead{color:var(--soft);margin-top:12px}.fee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin-top:32px}.fee>div{border-top:2px solid var(--line2);padding-top:16px}.fee p{color:var(--soft);margin-top:8px}.fee dl{margin:8px 0 0}.fee dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:9px 0;font-size:16px}.fee dt{color:var(--soft)}.fee dd{margin:0;font-weight:600;text-align:right}
+@media(max-width:700px){.fee{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="fees"><div class="w"><h2>Fees you can avoid</h2><p class="lead">Bring the truck back on time, clean and with the same fuel, and none of these apply.</p><div class="fee">
+<div><h3>Late return</h3><dl><div><dt>Up to 29 minutes late</dt><dd>Free</dd></div><div><dt>30 minutes to 1 hour 59 minutes</dt><dd>Half your average daily rate</dd></div><div><dt>2 hours or more</dt><dd>One day at your average daily rate, plus $20</dd></div></dl><p>Each additional 24 hours late adds another day. Call us before your return time if you need longer.</p></div>
+<div><h3>Smoking or vaping</h3><dl><div><dt>Any smoking or vaping in the truck</dt><dd>$450</dd></div></dl></div>
+<div><h3>Heavy cleaning</h3><dl><div><dt>Heavy mud, stains, spills or pet hair</dt><dd>$50&nbsp;to&nbsp;$500</dd></div></dl><p>Based on the work needed, with photos. Normal dirt is fine.</p></div>
+<div><h3>Low fuel</h3><dl><div><dt>Returned with less fuel than at pickup</dt><dd>Fuel cost plus $20</dd></div></dl></div>
+</div></div></section>
+
+<style>
 #book{background:var(--panel)}.bk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:grid;gap:7px;font-size:15px;font-weight:500;color:var(--soft)}.f{grid-column:1/-1}
 input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:12px 14px;min-height:50px;width:100%}textarea{min-height:110px;resize:vertical}
@@ -107,7 +118,7 @@ input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var
 <div class="f" id="out" hidden><p><b>Your request is ready but not sent yet.</b> Text or email it to us.</p><pre id="sum"></pre>
 <div class="acts"><a class="btn" id="sms" href="#">Text it</a><a class="btn ghost" id="mail" href="#">Email it</a><button class="btn ghost" type="button" id="copy">Copy it</button></div>
 <p class="soft">(442) 247-1212<br>crossbusiness11@gmail.com</p></div></form>
-<div class="tot" aria-live="polite"><span class="soft">Estimated rental price</span><b id="t">$0</b><div class="li" id="li"></div><p>Estimate only, before any tax. The $1,000 refundable deposit and optional third-party insurance are separate. Each 24-hour day is priced by the date it starts. Renters must be 25 or older. Your dates are booked only when we confirm them.</p><p>Holiday rate days: New Year's Eve and Day, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas Eve and Day.</p></div>
+<div class="tot" aria-live="polite"><span class="soft">Estimated rental price</span><b id="t">$0</b><div class="li" id="li"></div><p>Estimate only, before any tax. The $1,000 refundable deposit and optional third-party insurance are separate. Each 24-hour day is priced by the date it starts. Renters must be 25 or older. Late, smoking, cleaning and fuel fees apply only if they come up. Your dates are booked only when we confirm them.</p><p>Holiday rate days: New Year's Eve and Day, Memorial Day, July 4, Labor Day, Thanksgiving, Christmas Eve and Day.</p></div>
 </div></div></section>
 
 <style>footer{padding-block:40px;border-top:1px solid var(--line);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}</style>
