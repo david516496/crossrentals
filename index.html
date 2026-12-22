@@ -67,7 +67,7 @@ h1{font-size:clamp(42px,6.4vw,76px)}.hero p{font-size:19px;max-width:32em}
 </style>
 <section class="sec" id="rates"><div class="w"><h2>Daily rates</h2>
 <div class="rate"><div><b>$599</b>Monday to Thursday</div><div><b>$699</b>Friday to Sunday</div><div><b>$799</b>Holidays</div></div>
-<div class="terms"><div><h3>100 miles a day included</h3><p>Miles add up over your trip. Extra miles are $5 each.</p></div><div><h3>$1,000 refundable deposit</h3><p>Separate from the rental price.</p></div><div><h3>Pickup from 10 am</h3><p>Pickups and returns are at 10 am or later.</p></div></div>
+<div class="terms"><div><h3>100 miles a day included</h3><p>Miles add up over your trip. Extra miles are $5 each.</p></div><div><h3>$1,000 refundable deposit</h3><p>Separate from the rental price.</p></div><div><h3>Pickup in Ontario</h3><p>Meet us at a public spot at 10 am or later. Home delivery is a flat $250 within 50 miles of Ontario.</p></div></div>
 </div></section>
 
 <style>
@@ -100,6 +100,7 @@ input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var
 <label class="f">Total miles you expect to drive<input type="number" id="miles" min="0" step="10" inputmode="numeric" placeholder="Leave blank if you're not sure"></label>
 <label>Name<input id="name" autocomplete="name"></label><label>Phone<input id="phone" type="tel" autocomplete="tel"></label>
 <label class="f">Email (optional)<input id="email" type="email" autocomplete="email"></label>
+<label class="f">Pickup or delivery<select id="handoff"><option>Pickup in Ontario</option><option value="Home delivery within 50 miles ($250)">Home delivery within 50 miles ($250)</option></select></label>
 <label class="f">Insurance<select id="cover"><option>I have my own insurance</option><option>I'm interested in third-party coverage (under $50 a day)</option><option>I'm not sure</option></select></label>
 <label class="f">What are you planning?<textarea id="notes" placeholder="Birthday weekend, photo shoot, trip to the desert"></textarea></label>
 <button class="btn f" type="submit">Prepare my request</button><p class="f" id="err" role="alert"></p>
@@ -110,11 +111,11 @@ input,textarea,select{font:16px Inter,sans-serif;color:var(--ink);background:var
 </div></div></section>
 
 <style>footer{padding-block:40px;border-top:1px solid var(--line);font-size:15px}footer .w{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between}</style>
-<footer><div class="w"><div><b>Cross Rentals</b><p class="soft">Ram TRX rental, Southern California</p></div><div><a href="tel:+14422471212">(442) 247-1212</a><br><a href="mailto:crossbusiness11@gmail.com">crossbusiness11@gmail.com</a></div><p class="soft">Independent rental business, not affiliated with Ram.</p></div></footer>
+<footer><div class="w"><div><b>Cross Rentals</b><p class="soft">Ram TRX rental in Ontario, California</p></div><div><a href="tel:+14422471212">(442) 247-1212</a><br><a href="mailto:crossbusiness11@gmail.com">crossbusiness11@gmail.com</a></div><p class="soft">Independent rental business, not affiliated with Ram.</p></div></footer>
 <script>
 {
 // Change prices and terms here
-const WEEKDAY=599,WEEKEND=699,HOLIDAY=799,FREE=100,PER_MILE=5,EMAIL='crossbusiness11@gmail.com',PHONE='+14422471212';
+const WEEKDAY=599,WEEKEND=699,HOLIDAY=799,FREE=100,PER_MILE=5,DELIVERY=250,EMAIL='crossbusiness11@gmail.com',PHONE='+14422471212';
 const $=i=>document.getElementById(i),usd=n=>'$'+n.toLocaleString('en-US');
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
@@ -134,15 +135,16 @@ function calc(){
  for(const k in c)if(c[k]){const x=c[k]*r[k];total+=x;L.push([c[k]+' '+k.toLowerCase()+(k==='Weekday'?(c[k]>1?'s':''):c[k]>1?' days':' day')+' at '+usd(r[k]),usd(x)])}
  L.push([(days*FREE).toLocaleString('en-US')+' miles','Included']);
  const extra=Math.max(0,Math.ceil(+$('miles').value||0)-days*FREE);if(extra){total+=extra*PER_MILE;L.push([extra.toLocaleString('en-US')+' extra miles at $'+PER_MILE,usd(extra*PER_MILE)])}
+ if($('handoff').selectedIndex===1){total+=DELIVERY;L.push(['Home delivery, within 50 miles',usd(DELIVERY)])}
  for(const[x,y]of L){const e=document.createElement('div'),s=document.createElement('span'),v=document.createElement('b');s.textContent=x;v.textContent=y;e.append(s,v);$('li').append(e)}
  $('t').textContent=usd(total);q={days,total};return''}
 const now=new Date();let fri=plus(now,(5-now.getDay()+7)%7||7);$('start').value=iso(fri);$('end').value=iso(plus(fri,2));$('start').min=$('end').min=iso(now);
-for(const i of['start','end','miles'])for(const e of['input','change'])$(i).addEventListener(e,()=>{$('out').hidden=true;$('err').textContent=calc()});
+for(const i of['start','end','miles','handoff'])for(const e of['input','change'])$(i).addEventListener(e,()=>{$('out').hidden=true;$('err').textContent=calc()});
 calc();
 $('f').addEventListener('submit',e=>{e.preventDefault();$('out').hidden=true;const v=i=>$(i).value.trim();
  const m=calc()||(!v('name')||!v('phone')?'Please add your name and phone number.':'');$('err').textContent=m;if(m)return;
  const nice=s=>parse(s).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
- const text=['Ram TRX rental request','Pickup: '+nice(v('start')),'Return: '+nice(v('end')),'Estimate: '+usd(q.total)+' for '+q.days+(q.days>1?' days':' day'),v('miles')&&'Expected miles: '+v('miles'),'Name: '+v('name'),'Phone: '+v('phone'),v('email')&&'Email: '+v('email'),'Insurance: '+v('cover'),v('notes')&&'Plans: '+v('notes')].filter(Boolean).join('\n');
+ const text=['Ram TRX rental request','Pickup: '+nice(v('start')),'Return: '+nice(v('end')),'Estimate: '+usd(q.total)+' for '+q.days+(q.days>1?' days':' day'),v('miles')&&'Expected miles: '+v('miles'),'Name: '+v('name'),'Phone: '+v('phone'),v('email')&&'Email: '+v('email'),'Handoff: '+v('handoff'),'Insurance: '+v('cover'),v('notes')&&'Plans: '+v('notes')].filter(Boolean).join('\n');
  $('sum').textContent=text;$('sms').href='sms:'+PHONE+'?&body='+encodeURIComponent(text);$('mail').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Ram TRX rental request')+'&body='+encodeURIComponent(text);
  $('copy').textContent='Copy it';$('out').hidden=false;$('out').scrollIntoView({block:'nearest'})});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sum').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy'}});
